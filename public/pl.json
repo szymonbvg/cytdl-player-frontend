@@ -1,0 +1,21 @@
+{
+  "URL_INPUT": "Podaj URL do filmu",
+  "CONTINUE": "Kontynuuj",
+  "DOWNLOAD": "Pobierz",
+  "AUDIO_ONLY": "Pobierz tylko audio",
+  "TRY_AGAIN": "Spróbuj ponownie",
+  "CONNECTING": "Łączenie z sesją pobierania...",
+  "AUDIO_STREAM": "Audio",
+  "VIDEO_STREAM": "Wideo",
+  "QUEUED": "Dodano do kolejki...",
+  "STARTED": "Rozpoczęto pobieranie...",
+  "DOWNLOADED": "Pobieranie zakończone pomyślnie",
+  "DOWNLOAD_ERROR": "Pobieranie nie powiodło się",
+  "ERROR_CODE_1": "Coś poszło nie tak",
+  "ERROR_CODE_2": "Błędny adres URL",
+  "ERROR_CODE_3": "Nie podano danych",
+  "ERROR_CODE_4": "Nie ustawiono opcji",
+  "ERROR_CODE_5": "Podana jakość jest nieprawidłowa",
+  "ERROR_CODE_6": "Audio o podanej jakości jest niedostępne",
+  "ERROR_CODE_7": "Wideo o podanej jakości jest niedostępne"
+}

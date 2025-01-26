@@ -1,0 +1,21 @@
+{
+  "URL_INPUT": "Enter video URL",
+  "CONTINUE": "Continue",
+  "DOWNLOAD": "Download",
+  "AUDIO_ONLY": "Audio only",
+  "TRY_AGAIN": "Try again",
+  "CONNECTING": "Connecting to download session...",
+  "AUDIO_STREAM": "Audio",
+  "VIDEO_STREAM": "Video",
+  "QUEUED": "You've been added to queue...",
+  "STARTED": "Download started...",
+  "DOWNLOADED": "Successfully downloaded",
+  "DOWNLOAD_ERROR": "Download failed",
+  "ERROR_CODE_1": "Something went wrong",
+  "ERROR_CODE_2": "Invalid URL",
+  "ERROR_CODE_3": "No data given",
+  "ERROR_CODE_4": "No options specified",
+  "ERROR_CODE_5": "Given quality is incorrect",
+  "ERROR_CODE_6": "No available audio format found",
+  "ERROR_CODE_7": "No available video in specified quality found"
+}
