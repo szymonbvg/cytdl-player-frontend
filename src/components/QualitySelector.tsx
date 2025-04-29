@@ -39,7 +39,6 @@ export default function QualitySelector(props: QualitySelectorProps) {
     <div className="quality-selector flex-center filled">
       {state.map((e, i) => (
         <Checkbox
-          id={`quality-${i === state.length - 1 ? "last" : i}`}
           reference={e.ref}
           key={e.quality}
           label={e.quality}

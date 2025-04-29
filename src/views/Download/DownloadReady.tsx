@@ -6,12 +6,12 @@ import QualitySelector from "../../components/QualitySelector";
 import DownloadProgress from "../../components/DownloadProgress";
 import Input from "../../components/Input/Input";
 import ErrorMessage from "../../components/ErrorMessage";
-import { useTranslation } from "../../hooks/useTranslation";
+import { useTranslate } from "../../hooks/useTranslate";
 import Checkbox from "../../components/Checkbox";
 import Loading from "../../components/Loading/Loading";
 
 export default function DownloadReady() {
-  const { translate } = useTranslation();
+  const translate = useTranslate();
   const { data, sendWebSocketMessage, cleanup } = useContext(DownloadContext);
   const [options, setOptions] = useState<DownloadOptions>({});
   const [loading, setLoading] = useState(false);

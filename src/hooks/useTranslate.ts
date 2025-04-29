@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import TranslationContext from "../contexts/TranslationContext";
 
-export function useTranslation() {
+export function useTranslate() {
   const translation = useContext(TranslationContext);
-  return translation;
+  return translation.translate;
 }

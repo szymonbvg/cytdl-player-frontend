@@ -1,10 +1,10 @@
 import { useContext } from "react";
 import DownloadContext from "../contexts/DownloadContext";
 import ProgressBar from "./ProgressBar/ProgressBar";
-import { useTranslation } from "../hooks/useTranslation";
+import { useTranslate } from "../hooks/useTranslate";
 
 export default function DownloadProgress() {
-  const { translate } = useTranslation();
+  const translate = useTranslate();
   const { data } = useContext(DownloadContext);
 
   return (
@@ -12,7 +12,7 @@ export default function DownloadProgress() {
       <div className="download-progress flex-center column filled">
         {Object.keys(data.progress).map((key) => (
           <div className="progress-elem">
-            <p>{translate(`${key.toUpperCase()}_STREAM`)}</p>
+            <p>{translate(key.toUpperCase())}</p>
             <ProgressBar value={data.progress![key].downloaded} max={data.progress![key].total} />
           </div>
         ))}

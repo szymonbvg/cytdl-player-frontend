@@ -8,7 +8,7 @@ export default function ErrorMessage() {
   const [errMessage, setErrMessage] = useState<string>();
 
   const confirm = () => {
-    cleanup(true);
+    cleanup();
     setErrMessage(undefined);
   };
 

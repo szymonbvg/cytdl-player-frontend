@@ -7,7 +7,7 @@
 }
 
 .download-form {
-  padding: 20px;
+  padding: 20px !important;
 }
 
 .title {
@@ -32,14 +32,14 @@
 }
 
 .qualities {
-  overflow-y: auto;
+  overflow-y: auto !important;
 }
 
 .quality-selector {
   margin-top: auto;
   margin-bottom: auto;
   flex-direction: column;
-  height: auto;
+  height: auto !important;
   gap: 10px;
 }
 

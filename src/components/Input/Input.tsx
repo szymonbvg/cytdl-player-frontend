@@ -1,13 +1,12 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { useTranslation } from "../../hooks/useTranslation";
+import { useTranslate } from "../../hooks/useTranslate";
 import DownloadContext from "../../contexts/DownloadContext";
 import "./Input.css";
 
 type InputProps = {
   onConfirm?: (value: string) => void;
   placeholder?: string;
-  widthScale?: number;
-  maxWidthPx?: number;
+  buttonLabel?: string;
 };
 
 type InputState = {
@@ -17,7 +16,7 @@ type InputState = {
 
 export default function Input(props: InputProps) {
   const { data } = useContext(DownloadContext);
-  const { translate } = useTranslation();
+  const translate = useTranslate();
   const urlInput = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<InputState>({ value: "", confirmed: "" });
 
@@ -57,7 +56,7 @@ export default function Input(props: InputProps) {
           disabled={state.value === state.confirmed || !urlInput.current?.value}
           onClick={handleConfirm}
         >
-          {translate("CONTINUE")}
+          {props.buttonLabel ?? translate("CONTINUE")}
         </button>
       </div>
     </div>
