@@ -15,3 +15,5 @@ export const commonSlice = createSlice({
     },
   },
 });
+
+export const commonActions = commonSlice.actions;

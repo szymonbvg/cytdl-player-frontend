@@ -1,5 +1,4 @@
-import { useContext, useEffect, useState } from "react";
-import DownloadContext from "../../contexts/DownloadContext";
+import { useEffect, useState } from "react";
 import { DownloadOptions } from "../../types/Download";
 import { MessageType } from "../../types/WebSocket";
 import QualitySelector from "../../components/QualitySelector";
@@ -9,21 +8,23 @@ import ErrorMessage from "../../components/ErrorMessage";
 import { useTranslate } from "../../hooks/useTranslate";
 import Checkbox from "../../components/Checkbox";
 import Loading from "../../components/Loading/Loading";
+import { useStoreDispatch, useStoreSelector } from "../../hooks/store";
+import { downloadActions } from "../../store/Download";
+import { wsSend } from "../../store/websocket/actions";
 
-export default function DownloadReady() {
+export default function DownloadForm() {
   const translate = useTranslate();
-  const { data, sendWebSocketMessage, cleanup } = useContext(DownloadContext);
   const [options, setOptions] = useState<DownloadOptions>({});
   const [loading, setLoading] = useState(false);
 
+  const dispatch = useStoreDispatch();
+  const download = useStoreSelector((state) => state.download);
+
   const getInfo = (url: string) => {
-    cleanup();
+    dispatch(downloadActions.cleanup());
     setOptions({});
     setLoading(true);
-    sendWebSocketMessage({
-      type: MessageType.VIDEO_GET_INFO,
-      data: { url },
-    });
+    dispatch(wsSend({ type: MessageType.VIDEO_GET_INFO, data: { url } }));
   };
 
   const selectQuality = (q: string) => {
@@ -36,31 +37,29 @@ export default function DownloadReady() {
 
   const startDownload = () => {
     setLoading(true);
-    sendWebSocketMessage({
-      type: MessageType.START_DOWNLOAD,
-      data: { ...options },
-    });
+    dispatch(wsSend({ type: MessageType.START_DOWNLOAD, data: { ...options } }));
   };
 
   useEffect(() => {
-    if (data.info || data.resultCode !== undefined || data.error) {
+    if (download.info || download.resultCode !== undefined || download.error) {
       setLoading(false);
     }
-  }, [data.info, data.resultCode, data.error]);
+  }, [download.info, download.resultCode, download.error]);
 
   return (
     <div className="download-ready flex-center column">
       <Input placeholder={translate("URL_INPUT")} onConfirm={getInfo} />
-      {data.info && (
+      {download.info && (
         <div className="download-form rounded column filled">
           <div className="title">
-            <p>{data.info.title}</p>
+            <p>{download.info.title}</p>
           </div>
-          {data.queued === undefined ? (
+          {download.queued === undefined ? (
             <>
               <div className="flex-center filled">
                 <div className="option flex-center filled">
                   <Checkbox
+                    id="audio-only"
                     label={translate("AUDIO_ONLY")}
                     onCheck={(value) => {
                       setOptions({ audioOnly: value });
@@ -77,25 +76,25 @@ export default function DownloadReady() {
               </div>
               <button
                 className="btn rounded"
-                disabled={(!options.audioOnly && !options.quality) || data.error !== undefined}
+                disabled={(!options.audioOnly && !options.quality) || download.error !== undefined}
                 onClick={startDownload}
               >
                 {translate("DOWNLOAD")}
               </button>
             </>
-          ) : data.queued ? (
+          ) : download.queued ? (
             <div className="flex-center filled">
               <p>{translate("QUEUED")}</p>
             </div>
           ) : (
             <>
-              {!data.progress && (
+              {!download.progress && (
                 <div className="flex-center filled">
                   <p>{translate("STARTED")}</p>
                 </div>
               )}
               <DownloadProgress />
-              {data.error && (
+              {download.error && (
                 <button className="btn rounded" onClick={startDownload}>
                   {translate("TRY_AGAIN")}
                 </button>
@@ -104,7 +103,7 @@ export default function DownloadReady() {
           )}
         </div>
       )}
-      {data.error && <ErrorMessage />}
+      <ErrorMessage />
       {loading && <Loading />}
     </div>
   );

@@ -1,22 +1,25 @@
-import { useContext, useEffect, useState } from "react";
-import DownloadContext from "../contexts/DownloadContext";
-import TranslationContext from "../contexts/TranslationContext";
+import { useEffect, useState } from "react";
+import { useTranslate } from "../hooks/useTranslate";
+import { useStoreDispatch, useStoreSelector } from "../hooks/store";
+import { downloadActions } from "../store/Download";
 
 export default function ErrorMessage() {
-  const { data, cleanup } = useContext(DownloadContext);
-  const { translate } = useContext(TranslationContext);
   const [errMessage, setErrMessage] = useState<string>();
+  const translate = useTranslate();
+
+  const download = useStoreSelector((state) => state.download);
+  const dispatch = useStoreDispatch();
 
   const confirm = () => {
-    cleanup();
+    dispatch(downloadActions.cleanup());
     setErrMessage(undefined);
   };
 
   useEffect(() => {
-    if (data.error) {
-      setErrMessage(translate(`ERROR_CODE_${data.error.code}`));
+    if (download.error) {
+      setErrMessage(translate(`ERROR_CODE_${download.error.code}`));
     }
-  }, [data.error]);
+  }, [download.error]);
 
   return (
     errMessage && (

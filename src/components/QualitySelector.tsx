@@ -1,6 +1,6 @@
-import { createRef, RefObject, useContext, useEffect, useState } from "react";
-import DownloadContext from "../contexts/DownloadContext";
+import { createRef, RefObject, useEffect, useState } from "react";
 import Checkbox, { CheckboxElement } from "./Checkbox";
+import { useStoreSelector } from "../hooks/store";
 
 type QualitySelectorProps = {
   onSelect?: (quality: string) => void;
@@ -12,20 +12,20 @@ type QualitySelectorState = {
 }[];
 
 export default function QualitySelector(props: QualitySelectorProps) {
-  const { data } = useContext(DownloadContext);
+  const download = useStoreSelector((state) => state.download);
   const [state, setState] = useState<QualitySelectorState>([]);
 
   useEffect(() => {
-    if (!data.info) return;
+    if (!download.info) return;
 
     setState(() => {
       const s: QualitySelectorState = [];
-      for (let i = 0; i < data.info!.qualities.length; i++) {
-        s[i] = { quality: data.info!.qualities[i], ref: createRef<CheckboxElement>() };
+      for (let i = 0; i < download.info!.qualities.length; i++) {
+        s[i] = { quality: download.info!.qualities[i], ref: createRef<CheckboxElement>() };
       }
       return s;
     });
-  }, [data.info?.qualities]);
+  }, [download.info?.qualities]);
 
   const handleCheck = (quality: string, index: number) => {
     for (let i = 0; i < state.length; i++) {

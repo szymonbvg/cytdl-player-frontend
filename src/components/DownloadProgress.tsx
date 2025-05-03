@@ -1,23 +1,22 @@
-import { useContext } from "react";
-import DownloadContext from "../contexts/DownloadContext";
 import ProgressBar from "./ProgressBar/ProgressBar";
 import { useTranslate } from "../hooks/useTranslate";
+import { useStoreSelector } from "../hooks/store";
 
 export default function DownloadProgress() {
   const translate = useTranslate();
-  const { data } = useContext(DownloadContext);
+  const download = useStoreSelector((state) => state.download);
 
   return (
-    data.progress && (
+    download.progress && (
       <div className="download-progress flex-center column filled">
-        {Object.keys(data.progress).map((key) => (
+        {Object.keys(download.progress).map((key) => (
           <div className="progress-elem">
             <p>{translate(key.toUpperCase())}</p>
-            <ProgressBar value={data.progress![key].downloaded} max={data.progress![key].total} />
+            <ProgressBar value={download.progress![key].downloaded} max={download.progress![key].total} />
           </div>
         ))}
-        {data.resultCode !== undefined && (
-          <p>{translate(!data.resultCode ? "DOWNLOADED" : "DOWNLOAD_ERROR")}</p>
+        {download.resultCode !== undefined && (
+          <p>{translate(!download.resultCode ? "DOWNLOADED" : "DOWNLOAD_ERROR")}</p>
         )}
       </div>
     )

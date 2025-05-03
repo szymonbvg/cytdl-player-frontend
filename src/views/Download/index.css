@@ -60,3 +60,7 @@
   width: auto;
   height: auto;
 }
+
+.chkbx#audio-only {
+  max-width: 20rem;
+}
