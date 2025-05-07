@@ -1,3 +1,4 @@
+import "./MediaCard.css"
 import { Link } from "react-router-dom";
 import { useCustomParams } from "../../hooks/useCustomParams";
 import { MediaData } from "../../types/Media";

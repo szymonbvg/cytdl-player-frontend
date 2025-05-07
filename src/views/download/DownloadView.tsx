@@ -14,21 +14,13 @@ export default function DownloadView() {
   useEffect(() => {
     dispatch(wsConnect());
     return () => {
-      console.log('ws close');
       dispatch(wsClose());
     };
   }, []);
 
   return (
     <div className="flex-center filled">
-      {download.isReady ? (
-        <DownloadForm />
-      ) : (
-        <>
-          <p>{translate("CONNECTING")}</p>
-          <Loading />
-        </>
-      )}
+      {download.isReady ? <DownloadForm /> : <Loading label={translate("CONNECTING")} />}
     </div>
   );
 }

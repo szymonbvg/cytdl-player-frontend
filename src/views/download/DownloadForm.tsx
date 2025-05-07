@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { DownloadOptions } from "../../types/Download";
 import { MessageType } from "../../types/WebSocket";
-import QualitySelector from "../../components/QualitySelector";
+import QualitySelector from "../../components/QualitySelector/QualitySelector";
 import DownloadProgress from "../../components/DownloadProgress";
 import Input from "../../components/Input/Input";
 import ErrorMessage from "../../components/ErrorMessage";
 import { useTranslate } from "../../hooks/useTranslate";
-import Checkbox from "../../components/Checkbox";
+import Checkbox from "../../components/Checkbox/Checkbox";
 import Loading from "../../components/Loading/Loading";
 import { useStoreDispatch, useStoreSelector } from "../../hooks/store";
 import { downloadActions } from "../../store/Download";
@@ -48,7 +48,7 @@ export default function DownloadForm() {
 
   return (
     <div className="download-ready flex-center column">
-      <Input placeholder={translate("URL_INPUT")} onConfirm={getInfo} />
+      <Input placeholder={translate("URL_INPUT")} onConfirm={getInfo} disabled={loading} />
       {download.info && (
         <div className="download-form rounded column filled">
           <div className="title">
@@ -104,7 +104,7 @@ export default function DownloadForm() {
         </div>
       )}
       <ErrorMessage />
-      {loading && <Loading />}
+      <Loading status={loading} />
     </div>
   );
 }

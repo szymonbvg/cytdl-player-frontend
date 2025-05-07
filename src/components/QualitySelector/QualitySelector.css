@@ -1,0 +1,7 @@
+.quality-selector {
+  margin-top: auto;
+  margin-bottom: auto;
+  flex-direction: column;
+  height: auto !important;
+  gap: 10px;
+}

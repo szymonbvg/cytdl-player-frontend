@@ -35,14 +35,6 @@
   overflow-y: auto !important;
 }
 
-.quality-selector {
-  margin-top: auto;
-  margin-bottom: auto;
-  flex-direction: column;
-  height: auto !important;
-  gap: 10px;
-}
-
 .download-progress {
   padding: 20px;
   gap: 40px;

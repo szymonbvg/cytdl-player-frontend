@@ -29,31 +29,31 @@ export default function HomeView() {
       </div>
       <div className="flex-center filled">
         {tabsVisible && (
-          <div className="tabs">
-            <div className="tab">
-              {["video", "audio"].map((tab) => (
+          <div className="sidebar">
+            <div className="sidebar-section">
+              {["video", "audio"].map((btn) => (
                 <button
-                  key={tab}
+                  key={btn}
                   className="btn rounded"
-                  style={{ backgroundColor: media === tab ? "#2c2c2c" : "#0f0f0f" }}
+                  style={{ backgroundColor: media === btn ? "#2c2c2c" : "#0f0f0f" }}
                   onClick={() => {
-                    navigate(`/${lang}/${tab}`);
+                    navigate(`/${lang}/${btn}`);
                   }}
                 >
-                  {translate(tab.toUpperCase())}
+                  {translate(btn.toUpperCase())}
                 </button>
               ))}
             </div>
             {/* {media && (
-              <div className="tab">
-                <p className="tab-name">{translate("OPTIONS")}</p>
+              <div className="sidebar-section">
+                <p className="section-name">{translate("OPTIONS")}</p>
                 <Checkbox
                   onCheck={(val) => dispatch(commonSlice.actions.setPrivateSearch(val))}
                   label={translate("PRIVATE_ONLY")}
                 />
               </div>
             )} */}
-            <div className="tab">
+            <div className="sidebar-section">
               <button className="btn rounded" onClick={() => navigate(`/${lang}/download`)}>
                 {translate("DOWNLOAD_SITE")}
               </button>

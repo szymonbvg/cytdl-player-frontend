@@ -2,15 +2,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { DownloadData, DownloadProgress, VideoInfo } from "../types/Download";
 import { MessageType, WSError } from "../types/WebSocket";
 
-export type WebSocketSliceState = DownloadData & {
-  isReady: boolean;
-};
+export type DownloadSliceState = DownloadData & { isReady: boolean };
 
 export const downloadSlice = createSlice({
   name: "download",
   initialState: {
     isReady: false,
-  } as WebSocketSliceState,
+  } as DownloadSliceState,
   reducers: {
     updateQueueStatus: (state, action: PayloadAction<MessageType>) => {
       state.queued = state.queued === false ? false : action.payload === MessageType.DOWNLOAD_QUEUED;
@@ -31,7 +29,7 @@ export const downloadSlice = createSlice({
       state.resultCode = action.payload;
     },
 
-    setError: (state, action: PayloadAction<WSError>) => {
+    setError: (state, action: PayloadAction<WSError | undefined>) => {
       state.error = action.payload;
     },
 
@@ -40,7 +38,10 @@ export const downloadSlice = createSlice({
     },
 
     cleanup: (state) => {
-      state = { isReady: state.isReady };
+      Object.entries(state).forEach(([key, _value]) => {
+        if (key === "isReady") return;
+        (state[key as keyof DownloadSliceState] as typeof _value | undefined) = undefined;
+      });
     },
   },
 });

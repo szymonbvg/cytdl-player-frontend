@@ -6,6 +6,7 @@ type InputProps = {
   onConfirm?: (value: string) => void;
   placeholder?: string;
   buttonLabel?: string;
+  disabled?: boolean;
 };
 
 export default function Input(props: InputProps) {
@@ -13,7 +14,7 @@ export default function Input(props: InputProps) {
   const urlInput = useRef<HTMLInputElement>(null);
 
   const handleConfirm = () => {
-    if (urlInput.current?.value) {
+    if (urlInput.current?.value && !props.disabled) {
       props.onConfirm?.(urlInput.current.value);
     }
   };

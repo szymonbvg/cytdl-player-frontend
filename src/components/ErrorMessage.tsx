@@ -1,31 +1,23 @@
-import { useEffect, useState } from "react";
 import { useTranslate } from "../hooks/useTranslate";
 import { useStoreDispatch, useStoreSelector } from "../hooks/store";
 import { downloadActions } from "../store/Download";
 
 export default function ErrorMessage() {
-  const [errMessage, setErrMessage] = useState<string>();
-  const translate = useTranslate();
-
   const download = useStoreSelector((state) => state.download);
   const dispatch = useStoreDispatch();
+  const translate = useTranslate();
 
   const confirm = () => {
-    dispatch(downloadActions.cleanup());
-    setErrMessage(undefined);
+    if (download.info && download.queued === undefined) {
+      dispatch(downloadActions.setError(undefined));
+    } else {
+      dispatch(downloadActions.cleanup());
+    }
   };
 
-  useEffect(() => {
-    if (download.error) {
-      setErrMessage(translate(`ERROR_CODE_${download.error.code}`));
-    }
-  }, [download.error]);
-
-  return (
-    errMessage && (
-      <div className="error rounded" onClick={confirm}>
-        <p>{errMessage}</p>
-      </div>
-    )
-  );
+  return download.error ? (
+    <div className="rounded" style={{ backgroundColor: "red", cursor: "pointer" }} onClick={confirm}>
+      <p>{translate(`ERROR_CODE_${download.error.code}`)}</p>
+    </div>
+  ) : null;
 }
