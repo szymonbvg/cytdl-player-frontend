@@ -1,6 +1,7 @@
 import { createRef, RefObject, useEffect, useState } from "react";
 import Checkbox, { CheckboxElement } from "../Checkbox/Checkbox";
 import { useStoreSelector } from "../../hooks/store";
+import "./QualitySelector.css";
 
 type QualitySelectorProps = {
   onSelect?: (quality: string) => void;

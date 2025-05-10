@@ -1,8 +1,11 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { DownloadData, DownloadProgress, VideoInfo } from "../types/Download";
+import { DownloadData, DownloadOptionsType, DownloadProgress, VideoInfo } from "../types/Download";
 import { MessageType, WSError } from "../types/WebSocket";
 
-export type DownloadSliceState = DownloadData & { isReady: boolean };
+export type DownloadSliceState = DownloadData & {
+  isReady: boolean;
+  userOptions?: DownloadOptionsType;
+};
 
 export const downloadSlice = createSlice({
   name: "download",
@@ -35,6 +38,10 @@ export const downloadSlice = createSlice({
 
     setIsReady: (state, action: PayloadAction<boolean>) => {
       state.isReady = action.payload;
+    },
+
+    setUserOptions: (state, action: PayloadAction<DownloadOptionsType>) => {
+      state.userOptions = action.payload;
     },
 
     cleanup: (state) => {

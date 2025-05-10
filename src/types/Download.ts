@@ -1,6 +1,6 @@
 import { WSError } from "./WebSocket";
 
-export type DownloadOptions = {
+export type DownloadOptionsType = {
   quality?: string;
   audioOnly?: boolean;
   owner?: string;

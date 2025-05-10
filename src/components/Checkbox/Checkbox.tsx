@@ -1,4 +1,5 @@
 import { RefObject, useEffect, useImperativeHandle, useState } from "react";
+import "./Checkbox.css";
 
 type CheckboxProps = {
   onCheck?: (value: boolean) => void;

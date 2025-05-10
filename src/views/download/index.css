@@ -1,4 +1,4 @@
-.download-ready {
+.download-view {
   width: 70%;
   height: 70%;
   max-width: 850px;
@@ -6,7 +6,7 @@
   gap: 10px;
 }
 
-.download-form {
+.download-flow {
   padding: 20px !important;
 }
 
