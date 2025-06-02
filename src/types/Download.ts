@@ -11,17 +11,13 @@ export type VideoInfo = {
   qualities: string[];
 };
 
-type ProgressData = {
-  downloaded: number;
-  total: number;
-};
-
-export type DownloadProgress = ProgressData & {
-  type: "audio" | "video";
+export type ProgressData = {
+  type: "download" | "encoding";
+  percent?: number;
 };
 
 export type DownloadData = {
-  progress?: Record<string, ProgressData>;
+  progress?: ProgressData;
   info?: VideoInfo;
   error?: WSError;
   resultCode?: number;

@@ -14,6 +14,8 @@
   "NO_CONTENT": "No content found to display",
   "QUEUED": "You've been added to queue...",
   "STARTED": "Download started...",
+  "ENCODING": "Encoding in progress, please wait...",
+  "DOWNLOAD_PROGRESS": "Download progress",
   "DOWNLOADED": "Successfully downloaded",
   "DOWNLOAD_ERROR": "Download failed",
   "ERROR_CODE_1": "Something went wrong",

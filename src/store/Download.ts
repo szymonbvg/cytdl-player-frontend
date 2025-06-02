@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { DownloadData, DownloadOptionsType, DownloadProgress, VideoInfo } from "../types/Download";
+import { DownloadData, DownloadOptionsType, ProgressData, VideoInfo } from "../types/Download";
 import { MessageType, WSError } from "../types/WebSocket";
 
 export type DownloadSliceState = DownloadData & {
@@ -17,11 +17,8 @@ export const downloadSlice = createSlice({
       state.queued = state.queued === false ? false : action.payload === MessageType.DOWNLOAD_QUEUED;
     },
 
-    updateDownloadProgress: (state, action: PayloadAction<DownloadProgress>) => {
-      const { type, total, downloaded } = action.payload;
-      const progress = state.progress ?? {};
-      progress[type] = { total, downloaded };
-      state.progress = progress;
+    updateDownloadProgress: (state, action: PayloadAction<ProgressData>) => {
+      state.progress = action.payload;
     },
 
     setInfo: (state, action: PayloadAction<VideoInfo>) => {

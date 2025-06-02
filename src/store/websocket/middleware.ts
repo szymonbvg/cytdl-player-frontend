@@ -2,7 +2,7 @@ import { Action, Middleware } from "@reduxjs/toolkit";
 import { WSMessage, MessageType, WSError } from "../../types/WebSocket";
 import { WSStoreActions } from "./actions";
 import { downloadActions } from "../Download";
-import { DownloadProgress, VideoInfo } from "../../types/Download";
+import { VideoInfo } from "../../types/Download";
 
 export const wsMiddleware: Middleware = (api) => {
   let ws: WebSocket | null = null;
@@ -20,7 +20,12 @@ export const wsMiddleware: Middleware = (api) => {
         break;
       }
       case MessageType.DOWNLOAD_PROGRESS: {
-        api.dispatch(downloadActions.updateDownloadProgress(parsed.data as DownloadProgress));
+        const { progress } = parsed.data as { progress: number };
+        api.dispatch(downloadActions.updateDownloadProgress({ type: "download", percent: progress }));
+        break;
+      }
+      case MessageType.DOWNLOAD_PROGRESS_ENCODING: {
+        api.dispatch(downloadActions.updateDownloadProgress({ type: "encoding" }));
         break;
       }
       case MessageType.DOWNLOAD_FINISHED: {

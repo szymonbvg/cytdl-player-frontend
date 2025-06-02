@@ -14,6 +14,8 @@
   "NO_CONTENT": "Nie znaleziono zawartości do wyświetlenia",
   "QUEUED": "Dodano do kolejki...",
   "STARTED": "Rozpoczęto pobieranie...",
+  "ENCODING": "Enkodowanie w toku, proszę czekać...",
+  "DOWNLOAD_PROGRESS": "Postęp pobierania",
   "DOWNLOADED": "Pobieranie zakończone pomyślnie",
   "DOWNLOAD_ERROR": "Pobieranie nie powiodło się",
   "ERROR_CODE_1": "Coś poszło nie tak",

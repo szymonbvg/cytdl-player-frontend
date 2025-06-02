@@ -8,12 +8,15 @@ export default function DownloadProgress() {
 
   return (
     <div className="download-progress flex-center column filled">
-      {Object.keys(download.progress ?? []).map((key) => (
+      {download.progress?.percent !== undefined && (
         <div className="progress-elem">
-          <p>{translate(key.toUpperCase())}</p>
-          <ProgressBar value={download.progress![key].downloaded} max={download.progress![key].total} />
+          <p>{translate("DOWNLOAD_PROGRESS")}</p>
+          <ProgressBar value={download.progress.percent} />
         </div>
-      ))}
+      )}
+      {download.progress?.type === "encoding" && download.resultCode === undefined && (
+        <p>{translate("ENCODING")}</p>
+      )}
       {download.resultCode !== undefined && (
         <p>{translate(!download.resultCode ? "DOWNLOADED" : "DOWNLOAD_ERROR")}</p>
       )}

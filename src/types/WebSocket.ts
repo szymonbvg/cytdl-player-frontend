@@ -4,6 +4,7 @@ export enum MessageType {
   DOWNLOAD_STARTED = "download.started",
   DOWNLOAD_FINISHED = "download.finished",
   DOWNLOAD_PROGRESS = "download.progress",
+  DOWNLOAD_PROGRESS_ENCODING = "download.progress.encoding",
   DOWNLOAD_QUEUED = "download.queued",
   VIDEO_GET_INFO = "video.get.info",
   VIDEO_INFO = "video.info",
