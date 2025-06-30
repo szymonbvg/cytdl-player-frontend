@@ -17,6 +17,7 @@ export type ProgressData = {
 };
 
 export type DownloadData = {
+  id?: string;
   progress?: ProgressData;
   info?: VideoInfo;
   error?: WSError;

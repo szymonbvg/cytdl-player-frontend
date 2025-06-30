@@ -21,6 +21,10 @@ export const downloadSlice = createSlice({
       state.progress = action.payload;
     },
 
+    setId: (state, action: PayloadAction<string>) => {
+      state.id = action.payload;
+    },
+
     setInfo: (state, action: PayloadAction<VideoInfo>) => {
       state.info = action.payload;
     },

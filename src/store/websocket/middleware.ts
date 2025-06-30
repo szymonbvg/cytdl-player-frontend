@@ -12,6 +12,10 @@ export const wsMiddleware: Middleware = (api) => {
     switch (parsed.type) {
       case MessageType.DOWNLOAD_QUEUED:
       case MessageType.DOWNLOAD_STARTED: {
+        if (parsed.type === MessageType.DOWNLOAD_QUEUED) {
+          const { id } = parsed.data as { id: string };
+          api.dispatch(downloadActions.setId(id));
+        }
         api.dispatch(downloadActions.updateQueueStatus(parsed.type));
         break;
       }
