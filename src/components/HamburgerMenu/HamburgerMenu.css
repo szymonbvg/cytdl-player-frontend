@@ -1,0 +1,25 @@
+.hamburger-menu {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: auto;
+	height: auto;
+}
+
+.hamburger-menu .line {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: auto;
+	width: auto;
+  padding: 3px;
+}
+
+.hamburger-menu span {
+	background-color: #4c4c4c;
+	width: 2rem;
+	height: 3px;
+	border: 0px transparent solid;
+	border-radius: 10px;
+}

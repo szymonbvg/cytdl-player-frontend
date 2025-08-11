@@ -2,10 +2,10 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import TranslationContext from "../contexts/TranslationContext";
-import { useCustomParams } from "../hooks/useCustomParams";
+import { useParamsWithLang } from "../hooks/useParamsWithLang";
 
 export default function TranslationProvider() {
-  const { lang } = useCustomParams();
+  const { lang } = useParamsWithLang();
   const [translation, setTranslation] = useState<Record<string, string>>({});
 
   const translate = (value: string): string => {

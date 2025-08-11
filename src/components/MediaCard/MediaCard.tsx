@@ -1,24 +1,28 @@
-import "./MediaCard.css"
+import "./MediaCard.css";
 import { Link } from "react-router-dom";
-import { useCustomParams } from "../../hooks/useCustomParams";
-import { MediaData } from "../../types/Media";
+import { MediaInfo } from "../../types/Media";
+import { useStoreDispatch, useStoreSelector } from "../../hooks/store";
+import { commonActions } from "../../store/Common";
+import { getFormattedDate } from "../../util/Common";
+import { useParamsWithLang } from "../../hooks/useParamsWithLang";
 
-export default function MediaCard(props: { data: MediaData }) {
-  const { media, lang } = useCustomParams();
+export default function MediaCard(props: { data: MediaInfo }) {
+  const { lang } = useParamsWithLang();
+  const { privateSearch } = useStoreSelector((state) => state.common);
+  const dispatch = useStoreDispatch();
 
-  const getFormattedDate = (createdAt: number) => {
-    const date = new Date(createdAt);
-    return date.toISOString().split("T")[0];
+  const updateSelectedMedia = () => {
+    dispatch(commonActions.setSelectedMediaData({ ...props.data, isPublic: !privateSearch }));
   };
 
   return (
-    <Link className="media-card" to={`/${lang}/${media}/${props.data.mediaId}`}>
+    <Link className="media-card" onClick={updateSelectedMedia} to={`/${lang}/media/${props.data.mediaId}`}>
       <div className="thumbnail">
         <img src="xyz" />
       </div>
-      <div className="media-info">
-        <p className="media-title">{props.data.title}</p>
-        <p className="media-date">{getFormattedDate(props.data.createdAt)}</p>
+      <div className="card-info">
+        <p className="card-title">{props.data.title}</p>
+        <p className="card-date">{getFormattedDate(props.data.createdAt)}</p>
       </div>
     </Link>
   );

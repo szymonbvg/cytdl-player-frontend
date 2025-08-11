@@ -11,10 +11,3 @@
     grid-template-columns: repeat(4, minmax(0, 500px));
   }
 }
-
-.no-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-}

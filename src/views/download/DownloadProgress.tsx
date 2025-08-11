@@ -27,7 +27,7 @@ export default function DownloadProgress() {
       )}
       {download.resultCode === undefined && (
         <>
-          {download.progress?.type === "encoding" && <p>{translate("ENCODING")}</p>}
+          {download.progress?.type === "transcoding" && <p>{translate("TRANSCODING")}</p>}
           <button onClick={cancelDownload} disabled={cancelError === false} className="btn rounded">
             {translate("CANCEL")}
           </button>

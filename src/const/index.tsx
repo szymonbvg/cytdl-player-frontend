@@ -3,6 +3,7 @@ import TranslationProvider from "../providers/TranslationProvider";
 import HomeView from "../views/home/HomeView";
 import DownloadView from "../views/download/DownloadView";
 import MediaListView from "../views/media_list/MediaListView";
+import MediaView from "../views/media/MediaView";
 
 export const availableTranslations = ["en", "pl"];
 
@@ -14,7 +15,14 @@ export const routes: RouteObject[] = [
       {
         path: "",
         element: <HomeView />,
-        children: [{ path: ":media", element: <MediaListView /> }],
+        children: [
+          { path: "video", element: <MediaListView type="video" /> },
+          { path: "audio", element: <MediaListView type="audio" /> },
+          {
+            path: "media/:id",
+            element: <MediaView />,
+          },
+        ],
       },
       {
         path: "download",

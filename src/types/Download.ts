@@ -12,7 +12,7 @@ export type VideoInfo = {
 };
 
 export type ProgressData = {
-  type: "download" | "encoding";
+  type: "download" | "transcoding";
   percent?: number;
 };
 

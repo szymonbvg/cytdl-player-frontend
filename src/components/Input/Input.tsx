@@ -32,7 +32,7 @@ export default function Input(props: InputProps) {
         <input ref={urlInput} placeholder={props.placeholder} onKeyUp={handleKeyUp} />
       </div>
       <div className="input-confirm">
-        <button className="btn" onClick={handleConfirm}>
+        <button className="btn" onClick={handleConfirm} disabled={props.disabled}>
           {props.buttonLabel ?? translate("CONTINUE")}
         </button>
       </div>
