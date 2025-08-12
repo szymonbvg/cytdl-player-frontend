@@ -18,7 +18,7 @@ export default function MediaCard(props: { data: MediaInfo }) {
   return (
     <Link className="media-card" onClick={updateSelectedMedia} to={`/${lang}/media/${props.data.mediaId}`}>
       <div className="thumbnail">
-        <img src="xyz" />
+        <img src={`${import.meta.env.VITE_BACKEND_URL}/api/thumb/${props.data.mediaId}`} />
       </div>
       <div className="card-info">
         <p className="card-title">{props.data.title}</p>
